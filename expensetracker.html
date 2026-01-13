@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: #f4f6f8;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  width: 90%;
+  max-width: 900px;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* Cards */
+.balance-card,
+.form-card,
+.list-card {
+  background: #fff;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Balance */
+.balance-card {
+  text-align: center;
+}
+
+.balance-card p {
+  font-size: 32px;
+  font-weight: bold;
+  color: #2ecc71;
+  margin-top: 10px;
+}
+
+/* Form */
+form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+form input,
+form select {
+  flex: 1;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+form button {
+  padding: 10px 20px;
+  border: none;
+  background: #3498db;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+form button:hover {
+  background: #2980b9;
+}
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+thead {
+  background: #3498db;
+  color: white;
+}
+
+th, td {
+  padding: 12px;
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+}
+
+tbody tr:hover {
+  background: #f2f2f2;
+}
+
+.delete-btn {
+  background: #e74c3c;
+  border: none;
+  color: white;
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  background: #c0392b;
+}
+#list-card{
+  display: none;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  form {
+    flex-direction: column;
+  }
+}
+/* Toast Notification */
+.toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #333;
+  color: #fff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-30px); /* start above */
+  transition: all 0.4s ease;
+  z-index: 1000;
+}
+
+/* Show toast */
+.toast.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0); /* slide down */
+}
+
+/* Income toast */
+.toast.income {
+  background: #2ecc71;
+}
+
+/* Expense toast */
+.toast.expense {
+  background: #e74c3c;
+}
+
+#pdf{
+ 
+
+    background: #cfcf50;
+  color: white;
+ 
+}
+#start{
+  position:fixed;
+  top: 30px;
+  font-size: 35px;
+  font-weight: 700;
+  color: #2980b9;
+}
+  </style>
+</head>
+<body>
+ <p id="start" >
+  Welcome Krushna
+ </p>
+  <!-- Notification Popup -->
+<div id="toast" class="toast"></div>
+
+
+  <div class="container">
+    <h1>Expense Tracker</h1>
+
+    <!-- Balance Section -->
+    <div class="balance-card">
+      <h3>Total Balance 💰</h3>
+      <p id="balance">0</p>
+    </div>
+
+    <!-- Form Section -->
+    <div class="form-card">
+      <h3>Add New Expense</h3>
+      <form id="expenseForm">
+        <input type="text" id="title" placeholder="Expense Title" />
+        <input type="number" id="amount" placeholder="Amount" />
+        <select id="type">
+          <option value="">Select Type</option>
+          <option value="income">Income</option>
+          <option value="expense">Expense</option>
+        </select>
+        <button id="submit" type="submit" >Add Transaction</button>
+         <button id="pdf"  type="button">
+    List of All Transaction
+  </button>
+
+      </form>
+    </div>
+
+    <!-- Expense List -->
+    <div id="list-card">
+      <h3>Transaction History</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Amount</th>
+            <th>Type</th>
+             <th> Date & Time </th>
+            <th>Action</th>
+           
+          </tr>
+        </thead>
+        <tbody id="transactionList">
+            
+        
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+ 
+  
+  <script src="expensetracker.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+</body>
+</html>
